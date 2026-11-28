@@ -324,12 +324,14 @@
                 <ul>
                     <li><a href="#introduction" class="active">Introduction</a></li>
                     <li><a href="#birthday">Birthday Features</a></li>
+                    <li><a href="#qotd">Question of the Day</a></li>
                     <li><a href="#blacklist">Blacklist Features</a></li>
                     <li><a href="#verification">Verification Features</a></li>
                     <li><a href="#reaction-roles">Reaction Roles</a></li>
-                    <li><a href="#tts">Text-to-Speech</a></li>
+                    <li><a href="#content-creators">Content Creators</a></li>
                     <li><a href="#counting">Counting Game</a></li>
                     <li><a href="#tickets">Ticket System</a></li>
+                    <li><a href="#staff">Staff & Administration</a></li>
                     <li><a href="#general">General Commands</a></li>
                     <li><a href="#suggestions">Suggestions</a></li>
                 </ul>
@@ -356,10 +358,23 @@
                 <p>Manage and celebrate birthdays across all servers where the bot is present.</p>
                 <p>This command allows users to set their birthday, which will be celebrated automatically by the bot. These will sync between other servers where the bot is active.<br>If a user has been set up on another server it will also work in your server.</p>
                 <p><code>/set-birthday &lt;date&gt;</code> - Set your own birthday (DD/MM format: Day/Month)</p>
+                <p><code>/current-birthdays</code> - Show today's birthdays privately</p>
+                <p><code>/add-birthday &lt;member&gt; &lt;date&gt;</code> - Add or update another member's birthday (VRF server administrators only)</p>
                 
                 <ul>
                     <li>This command can be re-run to update the date if you would like</li>
                     <li>Birthdays are announced automatically in the channel you pick during the set up</li>
+                </ul>
+            </section>
+
+            <section id="qotd">
+                <h2>💬 Question of the Day</h2>
+                <p>Post a rotating daily question so the server can start conversations.</p>
+                <p><code>!qtod</code> - Post today's Question of the Day immediately</p>
+                <ul>
+                    <li>Enable QOTD and choose a channel with <code>/setup</code></li>
+                    <li>The bot posts automatically at 07:00 Europe/London time</li>
+                    <li>Questions are shuffled and do not repeat until the full question bank has been used</li>
                 </ul>
             </section>
 
@@ -369,6 +384,8 @@
 
                 <P> This feature uses a list of known users who have been removed from the VRFamo Server for various reasons<br> it does not automatically ban them however it will send a notification to the log channel you set, this notification will provide a brief description as to why they were added to the blacklist.
                 <p><code>/check-blacklist</code> - Check for blacklisted users in this server (Admin only)</p>
+                <p><code>/blacklist &lt;user&gt; &lt;reason&gt;</code> - Add a user to the global blacklist (authorized staff only)</p>
+                <p><code>/vrf-autoban &lt;user&gt; &lt;reason&gt;</code> - Add a user to the VRF server autoban list (authorized staff, VRF server only)</p>
                 
                 <h3>Auto Ban/Detect</h3>
                 <ul>
@@ -414,30 +431,19 @@
                     <strong></strong>You may need developer mode enabled within discord to get the message ID</p>
             </section>
 
-            <section id="tts">
-                <h2>Text-to-Speech (TTS)</h2>
-                <p>This feature lets the bot read messages aloud in a voice channel.</p>
-                <div class="warning">
-                    <strong>Maintenance Notice:</strong> TTS is currently not working and has been removed pending maintenance.
+            <section id="content-creators">
+                <h2>Content Creator Applications</h2>
+                <p>Run the VRFamo Content Creator application process with a public application panel and private staff review.</p>
+                <p><code>/content-creator-setup [panel_channel] [review_channel] [creator_role] [staff_role] [remove_existing]</code> - Configure applications (VRF server administrators only)</p>
+                <ul>
+                    <li>Approved applicants receive the selected Content Creators role</li>
+                    <li>Applications are reviewed privately by the selected staff role</li>
+                    <li>Decisions are posted in a public results thread</li>
+                    <li>Social links and application details are not published to the public results thread</li>
+                </ul>
+                <div class="note">
+                    <strong>Note:</strong> The setup command also validates that the bot and selected staff role have the required channel permissions.
                 </div>
-
-                <details class="collapsible">
-                    <summary>Show previous TTS command details</summary>
-                    <div class="collapsible-content">
-                        <p><code>/join-tts</code> - Join your voice channel and start reading messages from the current text channel</p>
-                        <p><code>/leave-tts</code> - Leave the voice channel and stop text-to-speech</p>
-                        <p><code>/tts-voice &lt;voice&gt;</code> - Change the voice style (10 different options)</p>
-
-                        <ul>
-                            <li>TTS only reads messages in the text channel where you ran <code>/join-tts</code></li>
-                            <li>Messages with attachments or links are skipped</li>
-                            <li>There is a word filter to prevent inappropriate content being read aloud</li>
-                        </ul>
-                        <div class="note">
-                            <strong>Note:</strong> Make sure the bot has permission to connect and speak in the voice channel for TTS to work properly.<br><br> Please contact Snowy708 for new phrases to be added to the filter
-                        </div>
-                    </div>
-                </details>
             </section>
 
             <section id="counting">
@@ -458,21 +464,44 @@
 
             <section id="tickets">
                 <h2>Ticket System</h2>
-                <p>A support ticket system using threads inside a channel.</p>
+                <p>A support ticket system using private text channels.</p>
 
-                <p><code>/ticket-setup &lt;channel&gt; &lt;role1&gt; [role2] [role3]</code> - Configure the ticket system (Admin only)</p>
-                <p>Role 1 is mandatory, roles 2 and 3 are optional</p>
-                <p><code>/ticket</code> - Open a support ticket and choose the support team</p>
-                <p><code>/close</code> - Close your ticket thread</p>
+                <p><code>/ticket-setup &lt;channel&gt;</code> - Post the ticket button in a channel (VRF server administrators only)</p>
+                <p><code>/ticket</code> - Find the channel containing the support ticket button</p>
+                <p><code>/close</code> - Close the private ticket channel</p>
 
                 <ul>
-                    <li>Tickets are created as private threads and only visible to you and the support team</li>
-                    <li>Support roles get added to the thread automatically</li>
-                    <li>Use <code>/close</code> inside the thread once the issue is resolved</li>
+                    <li>Press the <strong>Create a ticket</strong> button to open a private channel</li>
+                    <li>Tickets are visible only to you and the configured Staff role</li>
+                    <li>Members can have only one open ticket at a time</li>
+                    <li>Use <code>/close</code> or the <strong>Close ticket</strong> button once the issue is resolved</li>
                 </ul>
 
                 <div class="note">
                     <strong>Note:</strong> Once the setup command is run, it will leave a message in that channel to guide users on how to open a ticket.<br> I would suggest copying this message and customising it for your server, then sending it in that channel yourself</p>
+            </section>
+
+            <section id="staff">
+                <h2>Staff & Administration</h2>
+                <p>Restricted commands for staff and server administrators.</p>
+
+                <h3>VRFamo Staff Reports</h3>
+                <p><code>/export-vrf-history</code> - Export accessible VRF channels, staff roles, and message history</p>
+                <p><code>/staff-activity-report</code> - Scan the configured staff categories and post a 30/60-day activity report</p>
+                <p>Both commands require the authorized Staff Activity access role and are restricted to the VRF server.</p>
+
+                <h3>Replica Server</h3>
+                <p><code>/cleanup-duplicate-channels [confirm]</code> - Preview or delete duplicate channels in the replica server (Manage Channels permission required)</p>
+                <p>Discord channels are considered duplicates only when they have the same name, category, and channel type.</p>
+
+                <h3>Emergency Lockdown</h3>
+                <p><code>/lockdown</code> - Remove configured staff roles and delete server invites (lockdown-admin role required)</p>
+                <p><code>/lockdown-restore [exclude_role]</code> - Restore roles saved by lockdown (bot owner only)</p>
+                <ul>
+                    <li>Lockdown only affects the configured staff roles</li>
+                    <li>Protected roles are not stripped</li>
+                    <li><code>exclude_role</code> may contain a role ID whose holders should not have their roles restored</li>
+                </ul>
             </section>
 
             <section id="general">
@@ -480,8 +509,17 @@
                 <p>Additional commands for bot configuration and management.</p>
                 
                 <p><code>/setup</code> - Reconfigure bot settings (Admin only)</p>
+                <ul>
+                    <li><code>log_channel</code> - Required channel for bot and feature logs</li>
+                    <li><code>birthday_enabled</code>, <code>blacklist_enabled</code>, <code>verification_enabled</code>, <code>reaction_roles_enabled</code>, and <code>counting_enabled</code> - Enable or disable server features</li>
+                    <li><code>verify_role</code> and <code>non_verified_role</code> - Configure verification roles</li>
+                    <li><code>birthday_channel</code> - Choose where birthday announcements are posted</li>
+                    <li><code>qotd_enabled</code> and <code>qotd_channel</code> - Enable daily questions and choose their channel</li>
+                </ul>
                 
                 <p><code>/view_config</code> - View current configuration to see what features are enabled or disabled</p>
+                <p><code>/setup_counting &lt;channel&gt;</code> - Configure the counting game channel (Admin only)</p>
+                <p><code>!help</code> - Display the bot documentation link and support information</p>
 
             </section>
 
