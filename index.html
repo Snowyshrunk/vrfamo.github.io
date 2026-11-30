@@ -87,6 +87,28 @@ summary { cursor:pointer; font-weight:800; }
 .link-card.logo-card strong { font-size:1rem; }
 .link-card.simple-card { min-height:96px; }
 .link-card.simple-card strong { font-size:1.05rem; }
+.holiday-feature { position:relative; isolation:isolate; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:1rem; overflow:hidden; margin-bottom:2.4rem; padding:1.2rem 1.35rem; border:1px solid rgba(184,108,255,.35); border-radius:var(--radius); background:radial-gradient(circle at 0% 50%, rgba(184,108,255,.18), transparent 18rem),linear-gradient(120deg,rgba(184,108,255,.08),rgba(255,109,143,.09)),var(--surface); box-shadow:var(--shadow); text-decoration:none; }
+.holiday-snow { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+.holiday-snow i { position:absolute; top:0; width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.8); box-shadow:0 0 6px rgba(255,255,255,.45); animation:holiday-snowfall 6s linear infinite; }
+.holiday-snow i:nth-child(1) { left:9%; animation-delay:-2s; animation-duration:5.5s; }
+.holiday-snow i:nth-child(2) { left:23%; animation-delay:-5s; animation-duration:7.2s; }
+.holiday-snow i:nth-child(3) { left:38%; animation-delay:-3.5s; animation-duration:6.4s; }
+.holiday-snow i:nth-child(4) { left:54%; animation-delay:-1s; animation-duration:7.8s; }
+.holiday-snow i:nth-child(5) { left:69%; animation-delay:-4.5s; animation-duration:5.8s; }
+.holiday-snow i:nth-child(6) { left:83%; animation-delay:-2.8s; animation-duration:7s; }
+.holiday-snow i:nth-child(7) { left:96%; animation-delay:-5.5s; animation-duration:6.8s; }
+.holiday-snow i:nth-child(8) { left:47%; animation-delay:-6.2s; animation-duration:8s; }
+.holiday-icon { position:relative; z-index:1; display:grid; width:3.4rem; aspect-ratio:1; place-items:center; border:1px solid rgba(223,192,255,.24); border-radius:1rem; color:#e7ccff; background:rgba(184,108,255,.14); }
+.holiday-icon svg,.holiday-cta svg { width:1.45rem; height:1.45rem; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7; }
+.holiday-copy { position:relative; z-index:1; min-width:0; }
+.holiday-copy .eyebrow { margin-bottom:.2rem; }
+.holiday-title { display:block; font-size:clamp(1.08rem,2.5vw,1.4rem); font-weight:850; letter-spacing:-.025em; line-height:1.25; }
+.holiday-description { display:block; margin-top:.25rem; color:var(--muted); font-size:.94rem; }
+.holiday-cta { position:relative; z-index:1; display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap; }
+.holiday-feature:hover { border-color:rgba(184,108,255,.72); transform:translateY(-2px); }
+@keyframes holiday-snowfall { 0% { transform:translate3d(0,-8px,0); opacity:0; } 15% { opacity:.75; } 85% { opacity:.65; } 100% { transform:translate3d(12px,140px,0); opacity:0; } }
+@media (max-width:720px) { .holiday-feature { grid-template-columns:auto minmax(0,1fr); margin-bottom:2rem; } .holiday-cta { grid-column:1 / -1; justify-content:center; } }
+@media (prefers-reduced-motion:reduce) { .holiday-snow { display:none; } }
   </style>
 </head>
 <body>
@@ -121,6 +143,16 @@ summary { cursor:pointer; font-weight:800; }
 </section>
 <section class="section" id="links">
 <div class="wrap">
+<a class="holiday-feature" href="christmas-tree/">
+<span class="holiday-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<span class="holiday-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M8 4l4 4 4-4M8 20l4-4 4 4M3.34 12l5.46-.5M15.2 12.5l5.46-.5M8.8 12.5 3.34 12M20.66 12l-5.46.5"/></svg></span>
+<span class="holiday-copy">
+<span class="eyebrow">A little holiday magic</span>
+<span class="holiday-title">VRFamo Christmas Tree</span>
+<span class="holiday-description">Add a bauble to the VRFamo tree and share your Christmas message.</span>
+</span>
+<span class="button primary holiday-cta">Visit the tree <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a>
 <div class="section-heading">
 <p class="eyebrow">Find us</p>
 <h2>Community links</h2>

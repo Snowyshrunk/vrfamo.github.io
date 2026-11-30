@@ -1,10 +1,388 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our Community Christmas Tree</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#244454,#101d35 65%,#091222);color:#fff8e7;font:16px system-ui,sans-serif;min-height:100svh;text-align:center}main{position:relative;z-index:1;max-width:850px;margin:auto;padding:28px 16px}h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,48px);margin:8px 0;color:#ffe4a4}p{color:#d1dce5}svg{display:block;width:100%;max-height:65vh;min-height:300px;margin:auto;overflow:visible}.ornament{cursor:pointer;outline:none}.ornament:hover,.ornament:focus-visible{filter:drop-shadow(0 0 7px white)}button{font:inherit;color:#fff8e7;background:#203b4d;border:1px solid #8298a5;border-radius:24px;padding:10px 20px;cursor:pointer}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px solid gold}nav{display:flex;justify-content:center;align-items:center;gap:18px}small{display:block;color:#b7c9d7;margin:14px}dialog{color:#fff8e7;background:#173447;border:1px solid #d9b96d;border-radius:20px;width:min(90%,420px);padding:28px;box-shadow:0 20px 80px #0008}dialog::backdrop{background:#07101bc9}#message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-20px;background:white;border-radius:50%;animation:fall linear infinite;opacity:.6}@keyframes fall{to{transform:translate(35px,110vh)}}.light{animation:twinkle 2.8s infinite alternate}@keyframes twinkle{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.flake{display:none}}
-</style></head><body><div class="snow" aria-hidden="true" id="snow"></div><main><small>✦ A LITTLE CHRISTMAS MAGIC ✦</small><h1>Our Community Christmas Tree</h1><p>Every decoration holds a little Christmas wish. Tap one to discover it.</p><svg id="tree" viewBox="0 0 600 560" aria-label="Interactive Christmas tree"></svg><nav><button id="prev" aria-label="Previous tree">‹</button><span id="page">1 / 1</span><button id="next" aria-label="Next tree">›</button></nav><p id="count" aria-live="polite"></p><small id="updated"></small><button id="share">Share our tree</button><p id="status" role="status"></p></main>
-<dialog id="popup"><div id="design"></div><h2 id="author"></h2><p id="message"></p><button id="close">Close</button></dialog>
-<script>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100a18">
+  <meta name="description" content="Explore the VRFamo Christmas Tree and read the messages on its baubles.">
+  <title>VRFamo Christmas Tree | VR Famo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100a18;
+      --surface: rgba(25, 17, 36, .92);
+      --surface-raised: rgba(34, 23, 48, .9);
+      --text: #f6f1fb;
+      --muted: #c8bdd2;
+      --accent: #b86cff;
+      --accent-2: #ff6d8f;
+      --border: rgba(255, 255, 255, .14);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(184, 108, 255, .2), transparent 38rem),
+        radial-gradient(ellipse at 90% 55%, rgba(255, 109, 143, .08), transparent 30rem),
+        var(--bg);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .snow {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flake {
+      position: absolute;
+      top: -20px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: .48;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate(35px, 110vh);
+      }
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--border);
+      background: rgba(16, 10, 24, .76);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      width: min(100% - 2rem, 920px);
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .home-link {
+      color: var(--muted);
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .25em;
+    }
+
+    .home-link:hover {
+      color: var(--text);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, 820px);
+      margin: 0 auto;
+      padding: clamp(2.5rem, 7vw, 5rem) 0 3rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 .65rem;
+      color: #dfc0ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      max-width: 17ch;
+      margin: 0 auto .8rem;
+      font-size: clamp(2.25rem, 7vw, 4.25rem);
+      font-weight: 850;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .intro {
+      max-width: 55ch;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+    }
+
+    .tree-panel {
+      overflow: hidden;
+      padding: clamp(.5rem, 3vw, 1.5rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(34, 23, 48, .92), rgba(25, 17, 36, .88));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      min-height: 300px;
+      margin: auto;
+      overflow: visible;
+    }
+
+    .ornament {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ornament:hover,
+    .ornament:focus-visible {
+      filter: drop-shadow(0 0 7px white);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.15rem 0 .25rem;
+    }
+
+    button {
+      min-height: 46px;
+      padding: .6rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--surface-raised);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(184, 108, 255, .75);
+      background: #2b1c3c;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    .ornament:focus-visible {
+      outline: 3px solid #f2b8ff;
+      outline-offset: 4px;
+    }
+
+    #page {
+      min-width: 4ch;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    #count {
+      margin: .8rem 0 .15rem;
+      font-weight: 700;
+    }
+
+    #updated {
+      display: block;
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    #share {
+      min-height: 50px;
+      padding-inline: 1.5rem;
+      border: 0;
+      color: #180d21;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 26px rgba(184, 108, 255, .2);
+    }
+
+    #share:hover:not(:disabled) {
+      border: 0;
+      background: linear-gradient(120deg, #c787ff, #ff86a2);
+    }
+
+    #status {
+      min-height: 1.65em;
+      margin: .7rem 0 0;
+      color: #dfc0ff;
+    }
+
+    dialog {
+      width: min(90%, 440px);
+      padding: clamp(1.5rem, 5vw, 2rem);
+      border: 1px solid rgba(184, 108, 255, .55);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: #191124;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+      text-align: center;
+    }
+
+    dialog::backdrop {
+      background: rgba(7, 4, 12, .78);
+      backdrop-filter: blur(4px);
+    }
+
+    #design {
+      color: #dfc0ff;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    dialog h2 {
+      margin: .35rem 0;
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    #message {
+      margin: .8rem 0 1.4rem;
+      color: var(--muted);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .light {
+      animation: twinkle 2.8s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: .4;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner {
+        width: min(100% - 1.25rem, 920px);
+        min-height: 68px;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
+      main {
+        width: min(100% - 1.25rem, 820px);
+        padding-top: 2.5rem;
+      }
+
+      svg {
+        min-height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .flake {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="VR Famo home">
+        <img src="../vrf%20logo.png" alt="">
+        <span>VR Famo</span>
+      </a>
+      <a class="home-link" href="../">Back to home</a>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">VR Famo community</p>
+    <h1>VRFamo Christmas Tree</h1>
+    <p class="intro">Each bauble carries a Christmas message. Select one to read it.</p>
+
+    <section class="tree-panel" aria-label="VRFamo Christmas Tree">
+      <svg id="tree" viewBox="0 0 600 560" role="img" aria-label="Interactive VRFamo Christmas Tree"></svg>
+    </section>
+
+    <nav aria-label="Tree pages">
+      <button id="prev" aria-label="Previous tree page">Previous</button>
+      <span id="page" aria-live="polite">1 / 1</span>
+      <button id="next" aria-label="Next tree page">Next</button>
+    </nav>
+    <p id="count" aria-live="polite"></p>
+    <small id="updated"></small>
+    <button id="share">Share our tree</button>
+    <p id="status" role="status"></p>
+  </main>
+
+  <dialog id="popup" aria-labelledby="author">
+    <div id="design"></div>
+    <h2 id="author"></h2>
+    <p id="message"></p>
+    <button id="close">Close</button>
+  </dialog>
+
+  <script>
 'use strict';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 let data={trees:[],treeCapacity:60},page=0;
@@ -32,11 +410,14 @@ function render(){
  (shapes[b.design]||(()=>{el('circle',{r:9,fill:c,stroke:'#ffffff55'},g);el('circle',{cx:-3,cy:-3,r:2.5,fill:'#ffffff88'},g)}))();
  const open=()=>{$('author').textContent=b.displayName;$('message').textContent=b.message;$('design').textContent=b.design;$('popup').showModal()};g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
  }
- $('page').textContent=`${page+1} / ${trees.length}`;$('prev').disabled=page===0;$('next').disabled=page===trees.length-1;$('count').textContent=`${trees.reduce((n,t)=>n+t.baubles.length,0)} decorations from our community`;$('updated').textContent=data.lastUpdated?`Last updated: ${new Date(data.lastUpdated).toLocaleString('en-GB')}`:'Awaiting first update';
+ const count=trees.reduce((n,t)=>n+t.baubles.length,0);
+ $('page').textContent=`${page+1} / ${trees.length}`;$('prev').disabled=page===0;$('next').disabled=page===trees.length-1;$('count').textContent=`${count} bauble${count===1?'':'s'} from our community`;$('updated').textContent=data.lastUpdated?`Last updated: ${new Date(data.lastUpdated).toLocaleString('en-GB')}`:'Awaiting first update';
 }
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('close').onclick=()=>$('popup').close();
 $('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);$('status').textContent='Link copied!'}}catch(e){if(e.name!=='AbortError')$('status').textContent='Share this page using your browser address bar.'}};
 for(let i=0;i<55;i++){const f=document.createElement('i');f.className='flake';f.style.cssText=`left:${Math.random()*100}%;width:${2+i%4}px;height:${2+i%4}px;animation-duration:${7+i%9}s;animation-delay:-${i%15}s`;$('snow').append(f)}
 render();
-(async()=>{try{const r=await fetch('./data/christmas-tree.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.trees)||!d.trees.every(t=>Array.isArray(t.baubles)))throw Error('Invalid tree data');data=d;render()}catch(e){$('status').textContent='Decorations could not be loaded. Please try again later.';console.error(e)}})();
-</script></body></html>
+(async()=>{try{const r=await fetch('./christmas-tree.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.trees)||!d.trees.every(t=>Array.isArray(t.baubles)))throw Error('Invalid tree data');data=d;render()}catch(e){$('status').textContent='Baubles could not be loaded. Please try again later.';console.error(e)}})();
+  </script>
+</body>
+</html>
