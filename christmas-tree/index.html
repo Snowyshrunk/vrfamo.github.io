@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our Community Christmas Tree</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#244454,#101d35 65%,#091222);color:#fff8e7;font:16px system-ui,sans-serif;min-height:100svh;text-align:center}main{position:relative;z-index:1;max-width:850px;margin:auto;padding:28px 16px}h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,48px);margin:8px 0;color:#ffe4a4}p{color:#d1dce5}svg{display:block;width:100%;max-height:65vh;min-height:300px;margin:auto;overflow:visible}.ornament{cursor:pointer;outline:none}.ornament:hover,.ornament:focus-visible{filter:drop-shadow(0 0 7px white)}button{font:inherit;color:#fff8e7;background:#203b4d;border:1px solid #8298a5;border-radius:24px;padding:10px 20px;cursor:pointer}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px solid gold}nav{display:flex;justify-content:center;align-items:center;gap:18px}small{display:block;color:#b7c9d7;margin:14px}dialog{color:#fff8e7;background:#173447;border:1px solid #d9b96d;border-radius:20px;width:min(90%,420px);padding:28px;box-shadow:0 20px 80px #0008}dialog::backdrop{background:#07101bc9}#message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-20px;background:white;border-radius:50%;animation:fall linear infinite;opacity:.6}@keyframes fall{to{transform:translate(35px,110vh)}}.light{animation:twinkle 2.8s infinite alternate}@keyframes twinkle{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.flake{display:none}}
+</style></head><body><div class="snow" aria-hidden="true" id="snow"></div><main><small>✦ A LITTLE CHRISTMAS MAGIC ✦</small><h1>Our Community Christmas Tree</h1><p>Every decoration holds a little Christmas wish. Tap one to discover it.</p><svg id="tree" viewBox="0 0 600 560" aria-label="Interactive Christmas tree"></svg><nav><button id="prev" aria-label="Previous tree">‹</button><span id="page">1 / 1</span><button id="next" aria-label="Next tree">›</button></nav><p id="count" aria-live="polite"></p><small id="updated"></small><button id="share">Share our tree</button><p id="status" role="status"></p></main>
+<dialog id="popup"><div id="design"></div><h2 id="author"></h2><p id="message"></p><button id="close">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+let data={trees:[],treeCapacity:60},page=0;
+const colours={red:'#e95862',gold:'#ffd36a',blue:'#72bfff',green:'#80d8a0',purple:'#c6a0ff',pink:'#ff9ec8',silver:'#e3edf5',white:'#fff8e7',orange:'#ffab66'};
+function el(tag,attrs={},parent=$('tree')){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n}
+function star(x,y,r){return Array.from({length:10},(_,i)=>{let a=i*Math.PI/5-Math.PI/2,b=i%2?r*.43:r;return `${x+Math.cos(a)*b},${y+Math.sin(a)*b}`}).join(' ')}
+function render(){
+ const s=$('tree');s.replaceChildren();
+ const trees=data.trees.length?data.trees:[{page:1,baubles:[]}], items=trees[page].baubles;
+ const levels=items.length<=5?2:items.length<=15?3:items.length<=30?4:items.length<=45?5:6;
+ const top=460-levels*64-30;
+ const defs=el('defs');const grad=el('linearGradient',{id:'pine',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);el('stop',{offset:'0%','stop-color':'#367e69'},grad);el('stop',{offset:'100%','stop-color':'#104b40'},grad);
+ el('path',{d:'M0 510 Q130 460 300 505 T600 500 V560 H0Z',fill:'#d9e7ef',opacity:'.9'});
+ el('ellipse',{cx:300,cy:514,rx:220,ry:17,fill:'#a5becb',opacity:'.65'});
+ el('rect',{x:282,y:440,width:36,height:70,rx:8,fill:'#79503d'});
+ for(let i=levels-1;i>=0;i--){const y=top+i*64,w=65+i*30;el('path',{d:`M300 ${y} Q${300-w*.55} ${y+45} ${300-w} ${y+105} Q${300-w-12} ${y+125} ${300-w+20} ${y+125} Q300 ${y+145} ${300+w-20} ${y+125} Q${300+w+12} ${y+125} ${300+w} ${y+105} Q${300+w*.55} ${y+45} 300 ${y}Z`,fill:'url(#pine)',stroke:'#103e37','stroke-width':2});}
+ el('polygon',{points:star(300,top-4,25),fill:'#ffdc75',style:'filter:drop-shadow(0 0 12px #ffcf62)'});
+ // Each tier adds fixed slots; earlier slot indices retain their tier and horizontal order.
+ const capacities=[2,3,10,15,15,15],slots=[];
+ for(let i=0;i<levels;i++){const n=capacities[i],w=65+i*30,y=top+i*64+88,rows=Math.ceil(n/5);
+ for(let j=0;j<n;j++){const row=Math.floor(j/5),col=j%5,k=Math.min(5,n-row*5),span=w*(.48+row*.12);slots.push([300+(k===1?0:(col/(k-1)*2-1)*span),y-22+row*24]);}
+ for(let j=0;j<6;j++)el('circle',{cx:300+(j/5*2-1)*w*.78,cy:y+35+Math.sin(j)*5,r:3,fill:['#ffdb83','#ff9b9b','#b7e8ff'][j%3],class:'light',style:`animation-delay:${j*.37+i*.2}s`});}
+ for(const b of items){const pos=slots[b.position];if(!pos)continue;const [x,y]=pos,c=colours[b.colour]||colours.gold;const g=el('g',{class:'ornament',tabindex:0,role:'button','aria-label':`Read message from ${b.displayName}`,transform:`translate(${x} ${y})`});el('circle',{r:12,fill:'transparent'},g);el('path',{d:'M0 -12V-8',stroke:'#e9d9a0','stroke-width':2},g);
+ const shapes={star:()=>el('polygon',{points:star(0,0,10),fill:c},g),heart:()=>el('path',{d:'M0 9 C-22 -4 -7 -15 0 -6 C7 -15 22 -4 0 9',fill:c},g),present:()=>{el('rect',{x:-9,y:-8,width:18,height:17,rx:2,fill:c},g);el('path',{d:'M0 -8V9 M-9 -2H9',stroke:'#fff2c7','stroke-width':2},g)},snowflake:()=>{for(let a=0;a<3;a++)el('path',{d:'M-10 0H10',stroke:c,'stroke-width':3,transform:`rotate(${a*60})`},g)},'candy-cane':()=>el('path',{d:'M-5 -3V-6 A5 5 0 0 1 5 -6 V10',fill:'none',stroke:c,'stroke-width':5,'stroke-linecap':'round'},g),bell:()=>el('path',{d:'M-10 7 Q-5 2 -6 -4 Q0 -16 6 -4 Q5 2 10 7Z',fill:c},g)};
+ (shapes[b.design]||(()=>{el('circle',{r:9,fill:c,stroke:'#ffffff55'},g);el('circle',{cx:-3,cy:-3,r:2.5,fill:'#ffffff88'},g)}))();
+ const open=()=>{$('author').textContent=b.displayName;$('message').textContent=b.message;$('design').textContent=b.design;$('popup').showModal()};g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+ }
+ $('page').textContent=`${page+1} / ${trees.length}`;$('prev').disabled=page===0;$('next').disabled=page===trees.length-1;$('count').textContent=`${trees.reduce((n,t)=>n+t.baubles.length,0)} decorations from our community`;$('updated').textContent=data.lastUpdated?`Last updated: ${new Date(data.lastUpdated).toLocaleString('en-GB')}`:'Awaiting first update';
+}
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('close').onclick=()=>$('popup').close();
+$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);$('status').textContent='Link copied!'}}catch(e){if(e.name!=='AbortError')$('status').textContent='Share this page using your browser address bar.'}};
+for(let i=0;i<55;i++){const f=document.createElement('i');f.className='flake';f.style.cssText=`left:${Math.random()*100}%;width:${2+i%4}px;height:${2+i%4}px;animation-duration:${7+i%9}s;animation-delay:-${i%15}s`;$('snow').append(f)}
+render();
+(async()=>{try{const r=await fetch('./data/christmas-tree.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.trees)||!d.trees.every(t=>Array.isArray(t.baubles)))throw Error('Invalid tree data');data=d;render()}catch(e){$('status').textContent='Decorations could not be loaded. Please try again later.';console.error(e)}})();
+</script></body></html>
