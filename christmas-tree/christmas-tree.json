@@ -1,11 +1,33 @@
 {
-  "lastUpdated": null,
-  "totalBaubles": 0,
+  "lastUpdated": "2026-11-30T22:43:06.456411+00:00",
+  "totalBaubles": 3,
   "treeCapacity": 60,
   "trees": [
     {
       "page": 1,
-      "baubles": []
+      "baubles": [
+        {
+          "position": 0,
+          "colour": "purple",
+          "design": "heart",
+          "displayName": "Lun@Orion3116",
+          "message": "May everyone have a little bit of happiness during the holidays and know your not alone. even if you're not getting any gifts I hope your heart's and belly's are still full. Happy holidays and remember to always stay uniquely you."
+        },
+        {
+          "position": 1,
+          "colour": "green",
+          "design": "heart",
+          "displayName": "👑KING👑VIKINGJOKER",
+          "message": "Thank you for being the realest safest community to exist!"
+        },
+        {
+          "position": 2,
+          "colour": "purple",
+          "design": "heart",
+          "displayName": "🌸 Zen",
+          "message": "🎄 Christmas is getting closer! Just wanted to wish everyone here, including all the staff, an early Merry Christmas! I hope you all have a lovely time, enjoy the holidays and make some great memories.\nHappy new year and be safe I'm grateful for this server ❤️(30/11/26)"
+        }
+      ]
     }
   ]
 }
