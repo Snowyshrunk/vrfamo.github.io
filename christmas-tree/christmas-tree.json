@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-01T21:37:24.148117+00:00",
-  "totalBaubles": 14,
+  "lastUpdated": "2026-12-02T16:06:51.157990+00:00",
+  "totalBaubles": 26,
   "treeCapacity": 60,
   "trees": [
     {
@@ -103,6 +103,90 @@
           "design": "star",
           "displayName": "Anonymous",
           "message": "Happy holidays to everyone! Hope you have lots of happiness and fun during this time of year! :)"
+        },
+        {
+          "position": 14,
+          "colour": "gold",
+          "design": "present",
+          "displayName": "CALLSIGNYNINTOWN69",
+          "message": "Happy holidays to one and all. Stay safe and stay blessed."
+        },
+        {
+          "position": 15,
+          "colour": "orange",
+          "design": "bell",
+          "displayName": "😈The chaotic Numa Numa😈",
+          "message": "Hope everyone gets what they wished for! Merry Christmas!"
+        },
+        {
+          "position": 16,
+          "colour": "blue",
+          "design": "heart",
+          "displayName": "❤💜💙𝕃𝕦𝕫 ℕ𝕠𝕔𝕖𝕕𝕒💙💜❤",
+          "message": "Daz you are an amazing streamer, I love you and have an amazing Christmas this year"
+        },
+        {
+          "position": 17,
+          "colour": "purple",
+          "design": "snowflake",
+          "displayName": "𝕷𝖊𝖝𝖝𝖆𝖓𝖆 <3",
+          "message": "I just want to put a note out for both skasa and joker.\nKnowing them for like 2 years now going on 3 years I just want to thank them for everything they have done not only for me but also everyone else. You guys are amazing with everything and I thank you for all the help you do \n\nShadowRaven21vr"
+        },
+        {
+          "position": 18,
+          "colour": "blue",
+          "design": "heart",
+          "displayName": "Anonymous",
+          "message": "Remember your all worth something every day you all are loved and cherished by the Famo"
+        },
+        {
+          "position": 19,
+          "colour": "purple",
+          "design": "heart",
+          "displayName": "꒰INVI꒱",
+          "message": "Thank you all of VR Famo for your part in this community. I love you and lolve your content! Can't wait to see more. <3"
+        },
+        {
+          "position": 20,
+          "colour": "gold",
+          "design": "present",
+          "displayName": "𝔼𝕞𝕚",
+          "message": "Thank you all for being so welcoming and giving me a place to belong. I hope you all have a fantastic Christmas. I love this community so much pls stay safe xx"
+        },
+        {
+          "position": 21,
+          "colour": "red",
+          "design": "star",
+          "displayName": "Anonymous",
+          "message": "Kick logic out and do the impossible! Make your dreams a reality :DD merry christmas!!!"
+        },
+        {
+          "position": 22,
+          "colour": "pink",
+          "design": "heart",
+          "displayName": "⋆˙⟡ Laya ⟡˙⋆",
+          "message": "Be kind, be jolly <3"
+        },
+        {
+          "position": 23,
+          "colour": "gold",
+          "design": "snowflake",
+          "displayName": "x♥Biscuit♥x",
+          "message": "I can't thank VrFamo and their community enough for making me feel welcome for the past 1-2 years, and hoping that everyone else feels happy this year too, either together as a chosen family or as friends ✨🎄💝 \nHappy Holidays to all ✨💖 \nLove BiscuitBaby 💖"
+        },
+        {
+          "position": 24,
+          "colour": "gold",
+          "design": "heart",
+          "displayName": "🎄Jinxcane ❤️🤍",
+          "message": "Merry Christmas to all"
+        },
+        {
+          "position": 25,
+          "colour": "red",
+          "design": "candy-cane",
+          "displayName": "SparklyHondaPixie",
+          "message": "I would like to wish everyone a Wonderful, Happy, Healthy, Merry Christmas 🎄. You're all wonderful,  caring people 💜"
         }
       ]
     }
