@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-02T16:06:51.157990+00:00",
-  "totalBaubles": 26,
+  "lastUpdated": "2026-12-03T15:34:46.214338+00:00",
+  "totalBaubles": 31,
   "treeCapacity": 60,
   "trees": [
     {
@@ -187,6 +187,41 @@
           "design": "candy-cane",
           "displayName": "SparklyHondaPixie",
           "message": "I would like to wish everyone a Wonderful, Happy, Healthy, Merry Christmas 🎄. You're all wonderful,  caring people 💜"
+        },
+        {
+          "position": 26,
+          "colour": "pink",
+          "design": "snowflake",
+          "displayName": "💖pinky the clown💖",
+          "message": "Merry Christmas everyone! Remember you are loved and you deserve good things! I hope you all have a great rest of the year! Remember to drink water and eat something today! Much love. Pinky."
+        },
+        {
+          "position": 27,
+          "colour": "purple",
+          "design": "heart",
+          "displayName": "Kammy",
+          "message": "I appreciate everyone in the community, im very proud of the members and staff of VRFamo, yous have came a long way, keep up the hard work 🫶🏼🫶🏼"
+        },
+        {
+          "position": 28,
+          "colour": "silver",
+          "design": "present",
+          "displayName": "Reggie",
+          "message": "I hope everyone has a great Christmas and i am thankful for all the amazing people i've met"
+        },
+        {
+          "position": 29,
+          "colour": "orange",
+          "design": "heart",
+          "displayName": "MysticFlameVRC",
+          "message": "I wish everyone one to have a good year next year"
+        },
+        {
+          "position": 30,
+          "colour": "blue",
+          "design": "snowflake",
+          "displayName": "Malia_storm",
+          "message": "Christmas is the time to spread kindness, share love, create beautiful memories, and remind the people around us how much they mean to us. Even the smallest act of kindness can make someone's whole holiday brighter."
         }
       ]
     }
