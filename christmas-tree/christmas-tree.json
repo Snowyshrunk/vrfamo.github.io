@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T15:34:46.214338+00:00",
-  "totalBaubles": 31,
+  "lastUpdated": "2026-12-03T16:18:55.166849+00:00",
+  "totalBaubles": 33,
   "treeCapacity": 60,
   "trees": [
     {
@@ -222,6 +222,20 @@
           "design": "snowflake",
           "displayName": "Malia_storm",
           "message": "Christmas is the time to spread kindness, share love, create beautiful memories, and remind the people around us how much they mean to us. Even the smallest act of kindness can make someone's whole holiday brighter."
+        },
+        {
+          "position": 31,
+          "colour": "gold",
+          "design": "heart",
+          "displayName": "KIO <3",
+          "message": "stay peachy !"
+        },
+        {
+          "position": 32,
+          "colour": "purple",
+          "design": "heart",
+          "displayName": "Snowy",
+          "message": "thank you all of you in the community its an amazing place to be :D\nand a big thank you to Daz who without we would not be here together"
         }
       ]
     }
