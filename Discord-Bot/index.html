@@ -328,10 +328,7 @@
                     <li><a href="#blacklist">Blacklist Features</a></li>
                     <li><a href="#verification">Verification Features</a></li>
                     <li><a href="#reaction-roles">Reaction Roles</a></li>
-                    <li><a href="#content-creators">Content Creators</a></li>
                     <li><a href="#counting">Counting Game</a></li>
-                    <li><a href="#tickets">Ticket System</a></li>
-                    <li><a href="#staff">Staff & Administration</a></li>
                     <li><a href="#general">General Commands</a></li>
                     <li><a href="#suggestions">Suggestions</a></li>
                 </ul>
@@ -344,188 +341,123 @@
 
             <section id="introduction">
                 <h2>Introduction</h2>
-                <p>Welcome to the VRFamo Bot documentation.<br>This guide will explain all of the options with the bot and how to use them we suggest takeing a read before runnung the /setup command</P>
+                <p>Welcome to the VRFamo Bot documentation. This guide explains the bot's current features, what each command does, and which setup steps are required.</p>
                 
                 <a href="https://discord.com/oauth2/authorize?client_id=1392127602768216134&permissions=395408698452&integration_type=0&scope=bot" class="invite-button" target="_blank">Click me to invite the bot to a server</a>
                 
                 <div class="note">
-                    <strong>Note:</strong> The bot will require certain permissions to function correctly. Ensure it has the necessary roles and permissions in your server.<br><br> All of these features can be enabled or disabled during the setup process using the <code>/setup</code> command, which can be re-run at any time to update the configuration.
+                    <strong>Note:</strong> Give the bot the permissions and role position required by the features you enable. The settings described here are configured per server with <code>/setup</code>; birthday dates are shared through the bot's calendar.
                 </div>
             </section>
 
             <section id="birthday">
                 <h2>🎂 Birthday Features</h2>
-                <p>Manage and celebrate birthdays across all servers where the bot is present.</p>
-                <p>This command allows users to set their birthday, which will be celebrated automatically by the bot. These will sync between other servers where the bot is active.<br>If a user has been set up on another server it will also work in your server.</p>
-                <p><code>/set-birthday &lt;date&gt;</code> - Set your own birthday (DD/MM format: Day/Month)</p>
-                <p><code>/current-birthdays</code> - Show today's birthdays privately</p>
-                <p><code>/add-birthday &lt;member&gt; &lt;date&gt;</code> - Add or update another member's birthday (VRF server administrators only)</p>
-                
+                <p>Birthday dates are stored in the bot's shared calendar, so a saved date can be used in any server where the bot is configured to post birthday announcements.</p>
+                <p><code>/set-birthday &lt;date&gt;</code> - Save or update your birthday. Enter the date as <code>DD/MM</code> (for example, <code>01/09</code>); a year is not needed.</p>
+                <p><code>/current-birthdays</code> - Privately show today's birthdays from the shared calendar.</p>
                 <ul>
-                    <li>This command can be re-run to update the date if you would like</li>
-                    <li>Birthdays are announced automatically in the channel you pick during the set up</li>
+                    <li>Enable birthdays and choose an announcement channel with <code>/setup</code>.</li>
+                    <li>When enabled, the bot posts birthdays at 07:00 Europe/London time and only announces members who are in that server.</li>
+                    <li>Run <code>/set-birthday</code> again to change a saved date.</li>
                 </ul>
             </section>
 
             <section id="qotd">
-                <h2>💬 Question of the Day</h2>
-                <p>Post a rotating daily question so the server can start conversations.</p>
-                <p><code>!qtod</code> - Post today's Question of the Day immediately</p>
+                <h2>Question of the Day</h2>
+                <p>QOTD posts a question in the channel configured for each server, giving members a daily conversation prompt.</p>
+                <p><code>!qtod</code> - Let a server administrator post today's question early. It uses the configured channel and won't post a second QOTD on a day when one has already been published.</p>
                 <ul>
-                    <li>Enable QOTD and choose a channel with <code>/setup</code></li>
-                    <li>The bot posts automatically at 07:00 Europe/London time</li>
-                    <li>Questions are shuffled and do not repeat until the full question bank has been used</li>
+                    <li>Enable QOTD and choose a text channel with <code>/setup</code>.</li>
+                    <li>The bot posts automatically at 07:00 Europe/London time.</li>
+                    <li>Questions are shuffled and do not repeat until the full question bank has cycled.</li>
                 </ul>
             </section>
 
             <section id="blacklist">
                 <h2>Blacklist Features</h2>
-                <p>Protect your server by detecting and managing blacklisted users.</p>
-
-                <P> This feature uses a list of known users who have been removed from the VRFamo Server for various reasons<br> it does not automatically ban them however it will send a notification to the log channel you set, this notification will provide a brief description as to why they were added to the blacklist.
-                <p><code>/check-blacklist</code> - Check for blacklisted users in this server (Admin only)</p>
-                <p><code>/blacklist &lt;user&gt; &lt;reason&gt;</code> - Add a user to the global blacklist (authorized staff only)</p>
-                <p><code>/vrf-autoban &lt;user&gt; &lt;reason&gt;</code> - Add a user to the VRF server autoban list (authorized staff, VRF server only)</p>
-                
-                <h3>Auto Ban/Detect</h3>
+                <p>The bot checks members against its shared blacklist. When a listed user joins, the bot reports the match to your server's configured log channel; it does not automatically ban the user.</p>
+                <p><code>/check-blacklist</code> - Check for blacklisted members already in this server. Administrators can use the ban buttons on the resulting log post.</p>
+                <h3>Join Alerts and Ban Buttons</h3>
                 <ul>
-                    <li>When a blacklisted user joins, you will be notified in the logs channel</li>
-                    <li>Any users with administrator permissions can use the ban button on the notification</li>
+                    <li>Regular blacklist alerts include the recorded reason and appear in the server's configured log channel when one is available.</li>
+                    <li>Only members with Administrator permission can use the ban buttons.</li>
                 </ul>
-                <h3>Adding to the Blacklist</h3>
-                <p>To get some one added to the blacklist you can either log a ticket on the VRFamo Server with evidence of their misbehavior or message me directly about it on Discord (Snowy708)
                 <div class="note">
-                    <strong>Note:</strong> The blacklist is maintained by the VRFamo Staff team and is subject to change. Users may be added or removed based on their behavior. <br><br> If you believe a user has been mistakenly blacklisted, please contact a member of the VRFamo Staff team for review.</p>
+                    <strong>Note:</strong> Blacklist entries are maintained centrally by the bot team. Server administrators can review alerts and choose whether to ban a listed member in their server.
+                </div>
             </section>
 
             <section id="verification">
                 <h2>Verification Features</h2>
-                <p>This feature is to help mitigate against server raids and keep bots away from the server.</p>
-                
-                <p><code>/preview_verification_messages</code> - Preview the DMs sent to users (Admin only)</p>
-                
-                <p><code>/notify-unverified</code> - Send DMs to unverified users (Owner only, one-time)</p>
-                <p style="margin-left: 2rem; color: #b8b8b8;">This is to aid in the setup of the verification system</p>
-                
-                <p><code>/assign-nonverified</code> - Assign all people without the verified (@verified) role the non-verified role (@not verified) (Admin only)</p>
-
-                <p><code>/verify</code> - Assign yourself the verified role (@verified)</p>
-                
-                <p>We recommend setting up a dedicated verification channel where new members can run the <code>/verify</code> command to gain access to the rest of the server.<br>While also restricting their access to all other channels until they are verified.(at least not letting them message in any channels)</p>
+                <p>Verification can limit new members' access until they confirm they are a member. Configure a verified role and, optionally, a non-verified role with <code>/setup</code>, then set channel permissions so the unverified role can only access the verification instructions and command channel.</p>
+                <p><code>/verify</code> - Give yourself the configured verified role. If you have the configured non-verified role, the bot removes it as part of verification.</p>
+                <p><code>/preview_verification_messages</code> - Privately preview the join and reminder DMs. Verification must be enabled.</p>
+                <p><code>/notify-unverified</code> - Send a one-time DM broadcast to non-bot members who do not have the verified role. Restricted to authorized users; the command records that it has run and cannot be repeated for that server.</p>
+                <p><code>/assign-nonverified</code> - Give the non-verified role to existing members who are not verified and do not already have that role. Administrators only.</p>
+                <ul>
+                    <li>When verification is enabled, new non-bot members without the verified role receive the non-verified role when configured and are sent verification instructions by DM.</li>
+                    <li>Members complete verification by running <code>/verify</code> in a channel where they can use the command.</li>
+                    <li>Preview messages before sending a one-time reminder; members who have closed their DMs may not receive it.</li>
+                </ul>
                 <div class="note">
-                    <strong>Note:</strong> Make sure to set up the roles and channels properly during the setup process to ensure smooth operation of the verification system.
+                    <strong>Note:</strong> The bot assigns roles, but channel access is controlled by your Discord channel and role permissions. Make sure the bot's role is high enough to manage the configured roles.
+                </div>
             </section>
 
             <section id="reaction-roles">
                 <h2>Reaction Roles</h2>
-                <p>This will allow users to assign themselves roles by reacting to a specific message.</p>
-                
-                <p><code>/setup_reaction_roles &lt;channel&gt; &lt;message_id&gt; &lt;emoji&gt; &lt;add_role&gt; [remove_role]</code></p>
-                <p><code>/list_reaction_roles</code> - List all reaction roles set up in this server</p>
-                <p><code>/remove_reaction_role &lt;index&gt;</code> - Remove a specific reaction role (you will need to use the <code>/list_reaction_roles</code> command to find the index)</p>
-
-                <p>The bot will have to have a role above the roles you want it to assign/remove within the role hierarchy for this to work properly</p>
-
-                <div class="note">
-                    <strong>Note:</strong> You can set up multiple reaction roles on the same message by re-running the command with different emojis and roles.<br>(the maximum number of reactions per server has been limited to 15 to prevent spam i may change this in the future)</p>
-                    <strong></strong>You may need developer mode enabled within discord to get the message ID</p>
-            </section>
-
-            <section id="content-creators">
-                <h2>Content Creator Applications</h2>
-                <p>Run the VRFamo Content Creator application process with a public application panel and private staff review.</p>
-                <p><code>/content-creator-setup [panel_channel] [review_channel] [creator_role] [staff_role] [remove_existing]</code> - Configure applications (VRF server administrators only)</p>
+                <p>Members can react to a configured message to receive a role. Removing their reaction reverses the configured role change.</p>
+                <p><code>/setup_reaction_roles &lt;channel&gt; &lt;message_id&gt; &lt;emoji&gt; &lt;add_role&gt; [remove_role]</code> - Configure a reaction. The optional <code>remove_role</code> is removed when the reaction is added and is restored when the reaction is removed.</p>
+                <p><code>/list_reaction_roles</code> - Privately list configured reactions and their channels, messages, and roles.</p>
+                <p><code>/remove_reaction_role &lt;index&gt;</code> - Remove a configuration by its number in <code>/list_reaction_roles</code>.</p>
                 <ul>
-                    <li>Approved applicants receive the selected Content Creators role</li>
-                    <li>Applications are reviewed privately by the selected staff role</li>
-                    <li>Decisions are posted in a public results thread</li>
-                    <li>Social links and application details are not published to the public results thread</li>
+                    <li>Enable Reaction Roles with <code>/setup</code> before members use the configured reactions.</li>
+                    <li>Setup verifies the message and adds the bot's reaction before saving the configuration.</li>
+                    <li>Up to 15 reaction-role configurations can be saved per server.</li>
+                    <li>The bot needs permission to manage the selected roles, and its highest role must be above them.</li>
                 </ul>
                 <div class="note">
-                    <strong>Note:</strong> The setup command also validates that the bot and selected staff role have the required channel permissions.
+                    <strong>Note:</strong> You can configure multiple different emoji/role combinations for the same message. Enable Developer Mode in Discord if you need to copy a message ID.
                 </div>
             </section>
 
             <section id="counting">
                 <h2>Counting Game</h2>
-                <p>A little fun counting game where users count as high as they can</p>
-                
-                <p><code>/setup_counting &lt;channel&gt;</code> - Set the counting channel (Admin only)</p>
-
-                <P>Once set up this runs itself, there are two game modes: Normal and Forgiveness</P>
-                <p style="margin-left: 2rem; color: #b8b8b8;">Normal mode will reset the count to 1 on the first wrong number</p>
-                <p style="margin-left: 2rem; color: #b8b8b8;">Forgiveness mode will give you 3 chances before resetting fully, each strike you will go back 10</p>
-                
+                <p>Members count upwards in one configured channel. Each number must be the next integer, and the same person cannot post two numbers in a row.</p>
+                <p><code>/setup_counting &lt;channel&gt;</code> - Choose or change the counting channel (Administrator permission required). Counting must first be enabled with <code>/setup</code>.</p>
                 <ul>
-                    <li>Users count up from 1 in the designated channel</li>
-                    <li>Note: To change the counting channel, re-run /setup_counting</li>
-                </ul>
-            </section>
-
-            <section id="tickets">
-                <h2>Ticket System</h2>
-                <p>A support ticket system using private text channels.</p>
-
-                <p><code>/ticket-setup &lt;channel&gt;</code> - Post the ticket button in a channel (VRF server administrators only)</p>
-                <p><code>/ticket</code> - Find the channel containing the support ticket button</p>
-                <p><code>/close</code> - Close the private ticket channel</p>
-
-                <ul>
-                    <li>Press the <strong>Create a ticket</strong> button to open a private channel</li>
-                    <li>Tickets are visible only to you and the configured Staff role</li>
-                    <li>Members can have only one open ticket at a time</li>
-                    <li>Use <code>/close</code> or the <strong>Close ticket</strong> button once the issue is resolved</li>
-                </ul>
-
-                <div class="note">
-                    <strong>Note:</strong> Once the setup command is run, it will leave a message in that channel to guide users on how to open a ticket.<br> I would suggest copying this message and customising it for your server, then sending it in that channel yourself</p>
-            </section>
-
-            <section id="staff">
-                <h2>Staff & Administration</h2>
-                <p>Restricted commands for staff and server administrators.</p>
-
-                <h3>VRFamo Staff Reports</h3>
-                <p><code>/export-vrf-history</code> - Export accessible VRF channels, staff roles, and message history</p>
-                <p><code>/staff-activity-report</code> - Scan the configured staff categories and post a 30/60-day activity report</p>
-                <p>Both commands require the authorized Staff Activity access role and are restricted to the VRF server.</p>
-
-                <h3>Replica Server</h3>
-                <p><code>/cleanup-duplicate-channels [confirm]</code> - Preview or delete duplicate channels in the replica server (Manage Channels permission required)</p>
-                <p>Discord channels are considered duplicates only when they have the same name, category, and channel type.</p>
-
-                <h3>Emergency Lockdown</h3>
-                <p><code>/lockdown</code> - Remove configured staff roles and delete server invites (lockdown-admin role required)</p>
-                <p><code>/lockdown-restore [exclude_role]</code> - Restore roles saved by lockdown (bot owner only)</p>
-                <ul>
-                    <li>Lockdown only affects the configured staff roles</li>
-                    <li>Protected roles are not stripped</li>
-                    <li><code>exclude_role</code> may contain a role ID whose holders should not have their roles restored</li>
+                    <li>A wrong number or consecutive turn normally resets the game to 1. Correct numbers are acknowledged, and a new high score is celebrated.</li>
+                    <li>Occasionally, a normal-mode mistake activates Forgiveness Mode for the next game. In that mode, mistakes cost 10 from the current count and use one of three strikes; the third mistake resets the game.</li>
+                    <li>To move the game, run <code>/setup_counting</code> again with the new channel.</li>
                 </ul>
             </section>
 
             <section id="general">
                 <h2>General Commands</h2>
-                <p>Additional commands for bot configuration and management.</p>
+                <p>Use these commands to configure the general per-server features and check their current settings.</p>
                 
-                <p><code>/setup</code> - Reconfigure bot settings (Admin only)</p>
+                <p><code>/setup</code> - Set the required log channel and enable or disable general features (Administrator permission required). You can rerun it to change settings; options you leave unset keep their current values.</p>
                 <ul>
-                    <li><code>log_channel</code> - Required channel for bot and feature logs</li>
-                    <li><code>birthday_enabled</code>, <code>blacklist_enabled</code>, <code>verification_enabled</code>, <code>reaction_roles_enabled</code>, and <code>counting_enabled</code> - Enable or disable server features</li>
-                    <li><code>verify_role</code> and <code>non_verified_role</code> - Configure verification roles</li>
-                    <li><code>birthday_channel</code> - Choose where birthday announcements are posted</li>
-                    <li><code>qotd_enabled</code> and <code>qotd_channel</code> - Enable daily questions and choose their channel</li>
+                    <li><code>log_channel</code> - Required channel for feature logs and alerts.</li>
+                    <li><code>birthday_enabled</code> and <code>birthday_channel</code> - Enable birthday announcements and choose their channel.</li>
+                    <li><code>blacklist_enabled</code> - Saved and shown in configuration. Shared blacklist join alerts are checked independently of this toggle.</li>
+                    <li><code>verification_enabled</code>, <code>verify_role</code>, and <code>non_verified_role</code> - Configure verification and the optional role for unverified members.</li>
+                    <li><code>reaction_roles_enabled</code> - Enable configured reaction-role actions.</li>
+                    <li><code>counting_enabled</code> - Enable counting; use <code>/setup_counting</code> to choose its channel.</li>
+                    <li><code>qotd_enabled</code> and <code>qotd_channel</code> - Enable daily questions and choose their channel.</li>
                 </ul>
                 
-                <p><code>/view_config</code> - View current configuration to see what features are enabled or disabled</p>
-                <p><code>/setup_counting &lt;channel&gt;</code> - Configure the counting game channel (Admin only)</p>
-                <p><code>!help</code> - Display the bot documentation link and support information</p>
+                <p><code>/view_config</code> - Privately view enabled features, configured channels and roles, and reaction-role settings.</p>
+                <p><code>!help</code> - Display the bot documentation link and support information.</p>
+                <div class="note">
+                    <strong>Note:</strong> The settings shown by <code>/setup</code> and <code>/view_config</code> apply to the server where you run the command.
+                </div>
 
             </section>
 
             <section id="suggestions">
                 <h2>Suggestions for Improvements</h2>
-                <p>If you have any suggestions for new features or improvements, feel free to reach out on the <a href="https://vrfamo.com/discord" target="_blank" style="color: #8b5cf6; text-decoration: underline;">VRFamo Discord</a> server or contact me directly on Discord (Snowy708).</p>
+                <p>If you have a suggestion or spot information that needs updating, reach out on the <a href="https://vrfamo.com/discord" target="_blank" style="color: #8b5cf6; text-decoration: underline;">VRFamo Discord</a> server or contact Snowy708 on Discord.</p>
             </section>  
         </main>
     </div>
