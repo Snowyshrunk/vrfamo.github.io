@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03T16:18:55.166849+00:00",
-  "totalBaubles": 33,
+  "lastUpdated": "2026-12-14T07:00:00.017485+00:00",
+  "totalBaubles": 41,
   "treeCapacity": 60,
   "trees": [
     {
@@ -236,6 +236,62 @@
           "design": "heart",
           "displayName": "Snowy",
           "message": "thank you all of you in the community its an amazing place to be :D\nand a big thank you to Daz who without we would not be here together"
+        },
+        {
+          "position": 33,
+          "colour": "blue",
+          "design": "heart",
+          "displayName": "amz ✮⋆˙",
+          "message": "MERRY CHRISTMAS VRFAMO FROM AMZ HAVE A WONDERFUL TIME<3"
+        },
+        {
+          "position": 34,
+          "colour": "gold",
+          "design": "star",
+          "displayName": "༒FrostedGold༒",
+          "message": "We love VRFamo"
+        },
+        {
+          "position": 35,
+          "colour": "gold",
+          "design": "snowflake",
+          "displayName": "Mɨm̷ɨȼ(≧◡≦) ♡",
+          "message": "I'm grateful I found this community   I want to say thank you for accepting me and other’s who maybe be in the same boat I am in not knowing what it's like to be accepted   Just because of being different so thank you famo community for being kind to me and others"
+        },
+        {
+          "position": 36,
+          "colour": "gold",
+          "design": "star",
+          "displayName": "Lemons",
+          "message": "Christmas is a time for family and I pound to be apart of this one 💜"
+        },
+        {
+          "position": 37,
+          "colour": "red",
+          "design": "heart",
+          "displayName": "skasa",
+          "message": "I hope you have an amazing Christmas and the best year ever I give big hugs to you all from the garrison❤️🎄 to vrfamo"
+        },
+        {
+          "position": 38,
+          "colour": "pink",
+          "design": "heart",
+          "displayName": "~Liv~",
+          "message": "I hope you all have a good Christmas and have a good December and new year 🤍🤍🤍🩷🩷🩷"
+        },
+        {
+          "position": 39,
+          "colour": "red",
+          "design": "present",
+          "displayName": "Anonymous",
+          "message": "Merry Christmas, everybody hope we all will have fun in Christmas time"
+        },
+        {
+          "position": 40,
+          "colour": "gold",
+          "design": "candy-cane",
+          "displayName": "Soap",
+          "message": "Hope you all have a great Christmas and I will tell Santa that ur all good people( my family owns a Christmas shop)🤫"
         }
       ]
     }
