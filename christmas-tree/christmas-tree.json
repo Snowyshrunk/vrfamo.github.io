@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-14T07:00:00.017485+00:00",
-  "totalBaubles": 41,
+  "lastUpdated": "2026-12-23T07:00:00.028929+00:00",
+  "totalBaubles": 46,
   "treeCapacity": 60,
   "trees": [
     {
@@ -292,6 +292,41 @@
           "design": "candy-cane",
           "displayName": "Soap",
           "message": "Hope you all have a great Christmas and I will tell Santa that ur all good people( my family owns a Christmas shop)🤫"
+        },
+        {
+          "position": 41,
+          "colour": "pink",
+          "design": "heart",
+          "displayName": "‧˚୭ 🪽яσxу 🧁 ˚. ᵎᵎ",
+          "message": "i hope you have a wonderful christmas and a happy new year filled with joy and kindness! 🤍"
+        },
+        {
+          "position": 42,
+          "colour": "blue",
+          "design": "snowflake",
+          "displayName": "TGM Gabe",
+          "message": "This community has been THE best, and i really hope life brings the joy of all to everyone!"
+        },
+        {
+          "position": 43,
+          "colour": "red",
+          "design": "candy-cane",
+          "displayName": "Nuclear the bomb",
+          "message": "Moshi monsters is better than Pokémon also merry extra Santa day"
+        },
+        {
+          "position": 44,
+          "colour": "purple",
+          "design": "heart",
+          "displayName": "Anonymous",
+          "message": "marry xmas"
+        },
+        {
+          "position": 45,
+          "colour": "blue",
+          "design": "snowflake",
+          "displayName": "ʟǟɖʏ ɨƈɛɛ",
+          "message": "VRFAMO I want to thank you all as you guys were the reason I started my content creation journey! <3"
         }
       ]
     }
